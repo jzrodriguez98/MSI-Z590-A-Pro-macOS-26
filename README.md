@@ -219,7 +219,8 @@ This approach keeps HDAUniversal closer to the way a real macOS audio driver is 
 
 After HDAUniversal.kext loads you can change the csr-active-config to '01000000' in NVRAM section of your config.plist file
 
-Update: following the instructions in the post below, HDAUniversal can be injected from OpenCore EFI, allowing you to have SIP fully enabled:
+**Update: HDAUniversal BootLoader Injection**
+following the instructions in the post below, HDAUniversal can be injected from OpenCore EFI, allowing you to have SIP fully enabled:
 
 https://www.insanelymac.com/forum/topic/362932-hdauniversal-applehda-like-audio-kext-for-macos-tahoe-and-hackintosh-systems/page/12/#findComment-2854796
 
