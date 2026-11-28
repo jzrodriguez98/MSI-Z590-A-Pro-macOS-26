@@ -88,7 +88,7 @@ Reg add HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation /v RealTimeIsU
 | HDAUniversal.kext                     | Modern AppleHDA-like audio kernel extension for macOS and Hackintosh systems, created to deliver clean, stable, and natural onboard audio with a behavior closer to Apple’s native audio stack.      | [HDAUniversal](https://www.insanelymac.com/forum/topic/362932-hdauniversal-applehda-like-audio-kext-for-macos-tahoe-and-hackintosh-systems/) |
 | AppleIGC.kext                     | Lilu plugin kerner extension enabling Ethernet functionality for Intel I-225V / I-226V chips.      | [AppleIGC](https://www.insanelymac.com/forum/topic/362932-hdauniversal-applehda-like-audio-kext-for-macos-tahoe-and-hackintosh-systems/) |
 | IntelBTUnified.kext                     | Lilu plugin kerner extension that replaces  IntelBluetoothFirmware + BlueToolFixup + IntelBTPatcher, adding the boot arg -ibtupatchoff to combine IntelBTUnified kext with the IntelBTPatcher from my itlwm fork.      | [IntelBTUnified](https://github.com/laguillo/IntelBTUnified) |
-| VoodooHDA.kext            | Kext for Intel macOS Audio codec support (required in macOS 26 if you want audio without relaxing too much SIP)          | [VoodooHDA](https://github.com/CloverHackyColor/VoodooHDA) |
+| VoodooHDA.kext            | Kext for Alternate Intel macOS Audio codec support (can be loaded either from Library/Extensions or injected through the bootloader of your preference)          | [VoodooHDA](https://github.com/CloverHackyColor/VoodooHDA) |
 
 ---
 
