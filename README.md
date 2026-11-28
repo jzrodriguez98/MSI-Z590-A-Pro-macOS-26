@@ -74,7 +74,7 @@ Reg add HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation /v RealTimeIsU
 | NVMeFix.kext                          | Fixes NVMe incompatibility issues in macOS    | [NVMeFix](https://github.com/acidanthera/NVMeFix)              |
 | HibernationFixup.kext                 | Enables hibernation support                   | [HibernationFixup](https://github.com/acidanthera/HibernationFixup) |
 | itlwm.kext                     | Lilu  plugin enabling WiFi functionality for Intel WiFi cards. To use itlwm in macOS Tahoe with AppleVTD enabled, I forked the upstream repository and implemented code changes leveraging laobamac's itlwm fork. From my fork I can also build Airportitlwm for Tahoe or Sequoia as I'm integrating laobamac's fork code he developed for this kext to be able to have a single repo where both kexts can be built for use in Tahoe and Sequoia with VTD enabled. If you use the AirportItlwm and IntelFBPatcher Kexts from my fork you can have Airdrop support. For a SwiftUI experience in Heliport, you can use perez987 fork of Heliport as WiFi client or upstream Heliport      | [itlwm](https://github.com/jzrodriguez98/itlwm) [Heliport](https://github.com/perez987/HeliPort)|
-| VoodooHDA.kext            | Kext for Intel macOS Audio codec support (required in macOS 26 if you want audio without relaxing too much SIP)          | [VoodooHDA](https://github.com/SongXiaoXi/AppleIGC) |
+| SimpleHDA.kext            | Kext for Intel macOS Audio codec support restoring AppleHDA from macOS Sequoia, used alongside AppleALC, not root patching required           | [SimpleHDA](https://github.com/laobamac/SimpleHDA) |
 
 ---
 
@@ -88,6 +88,7 @@ Reg add HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation /v RealTimeIsU
 | HDAUniversal.kext                     | Modern AppleHDA-like audio kernel extension for macOS and Hackintosh systems, created to deliver clean, stable, and natural onboard audio with a behavior closer to Apple’s native audio stack.      | [HDAUniversal](https://www.insanelymac.com/forum/topic/362932-hdauniversal-applehda-like-audio-kext-for-macos-tahoe-and-hackintosh-systems/) |
 | AppleIGC.kext                     | Lilu plugin kerner extension enabling Ethernet functionality for Intel I-225V / I-226V chips.      | [AppleIGC](https://www.insanelymac.com/forum/topic/362932-hdauniversal-applehda-like-audio-kext-for-macos-tahoe-and-hackintosh-systems/) |
 | IntelBTUnified.kext                     | Lilu plugin kerner extension that replaces  IntelBluetoothFirmware + BlueToolFixup + IntelBTPatcher, adding the boot arg -ibtupatchoff to combine IntelBTUnified kext with the IntelBTPatcher from my itlwm fork.      | [IntelBTUnified](https://github.com/laguillo/IntelBTUnified) |
+| VoodooHDA.kext            | Kext for Intel macOS Audio codec support (required in macOS 26 if you want audio without relaxing too much SIP)          | [VoodooHDA](https://github.com/CloverHackyColor/VoodooHDA) |
 
 ---
 
