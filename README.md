@@ -139,6 +139,47 @@ sudo kextload /Library/Extensions/VoodooHDA.kext
 
 After VoodooHDA.kext loads you can change the csr-active-config to '01000000' in NVRAM section of your config.plist file
 
+**NEW in VoodooHDA — Bootloader injection without any workaround**
+
+Apple's complete IOAudioFamily source code (v740.1) is now compiled directly INTO VoodooHDA.kext (see the IOAudioFamily/ folder — APSL 1.1 license notice included).
+
+The original VoodooHDA depended on the external IOAudioFamily.kext — which is NOT in the boot kernel collection since macOS Big Sur (11). That is why bootloader injection failed since 2020 with:
+
+OC, Clover: Prelinked injection VoodooHDA.kext () - Invalid Parameter
+With the family embedded, VoodooHDA's only dependencies are kernel KPIs + IOPCIFamily (which always exist at boot) — exactly like AppleALC.
+
+Result: ONE kext, injected directly from the bootloader, on macOS 11 to 26.
+
+What changed vs the original
+
+Added: IOAudioFamily/ — Apple's IOAudioFamily 740.1 sources compiled into the target
+Changed: OSBundleLibraries reduced to IOPCIFamily + kernel KPIs (IOAudioFamily and IOGraphicsFamily dependencies removed)
+Changed: VoodooHDA personality IOProbeScore = 99000 (deterministic HDEF claim)
+Fixed: 10+ family source files — compat macros restored (IOMallocType / IOFreeType / require — removed from modern SDK headers)
+Removed: IOGraphicsFamily dependency (framebuffer notifier call neutralized — HDMI pipe auto-activation feature is not in V-3.7.0x )
+V-3.7.0x — Installation (OpenCore / Clover)
+
+Exclude other Audio kexts (AppleALC, etc.)
+
+Copy VoodooHDA.kext to EFI/OC/Kexts/ (or EFI/CLOVER/kexts/Other/)
+
+OpenCore: config.plist -> Kernel -> Add -> one entry:
+
+BundlePath:     VoodooHDA.kext
+PlistPath:      Contents/Info.plist
+ExecutablePath: Contents/MacOS/VoodooHDA
+Enabled:        YES
+No other steps. No SIP changes — works with SIP fully enabled (verified: macOS Tahoe 26.7.1, OpenCore 1.0.7, csr-active-config = 00000000).
+
+Reboot.
+
+**V-3.7.0x — Known limits**
+
+Audio output still depends on codec support — the same per-machine lottery as every VoodooHDA version (some codecs work, some don't)
+HDMI pipe auto-activation (IOGraphicsFamily feature) is not present in 3.7.0x
+The prefPane settings apply as usual (e.g. VoodooHDAEnableVolumeChangeFix)
+
+
 #### HDAUniversal kext installation (as explained in insanelymac community thread)
 
 1- Remove VoodooHDA, AppleAlc or other and inject bootarg alcid=xx or Device Properties. Check Instructions HERE
