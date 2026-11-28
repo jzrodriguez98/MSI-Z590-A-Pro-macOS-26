@@ -224,6 +224,15 @@ following the instructions in the post below, HDAUniversal can be injected from 
 
 https://www.insanelymac.com/forum/topic/362932-hdauniversal-applehda-like-audio-kext-for-macos-tahoe-and-hackintosh-systems/page/12/#findComment-2854796
 
+#### SimpleHDA Installation
+
+Download the RELEASE package from Releases, extract it and copy SimpleHDA.kext to EFI/OC/Kexts.
+Add it to Kernel → Add in this order: Lilu → AppleALC → SimpleHDA. The package includes an example entry in OpenCore-Kernel-Add.plist.
+Ensure Kernel → Quirks → DisableLinkeditJettison is true and retain the working AppleALC, layout and ACPI configuration for your machine.
+Optionally install SimpleHDA-HAL-1.0.3.pkg.
+Reboot.
+Remove other AppleHDA restoration solutions or root patches before installation to avoid loading the stack twice.
+
 #### ACPI Customizations
 
 - Custom SSDT/DSDT patches applied. Use [`SSDTTime`](https://github.com/corpnewt/SSDTTime) to create your custom SSDTs.
