@@ -10,7 +10,7 @@
 				<key>Comment</key>
 				<string>Replacement DMAR table with Reserved Memory Regions stripped - requires DMAR table be dropped</string>
 				<key>Enabled</key>
-				<false/>
+				<true/>
 				<key>Path</key>
 				<string>DMAR.aml</string>
 			</dict>
@@ -183,7 +183,7 @@
 				<key>Comment</key>
 				<string>Drop DMAR Table</string>
 				<key>Enabled</key>
-				<false/>
+				<true/>
 				<key>OemTableId</key>
 				<data>AAAAAA==</data>
 				<key>TableLength</key>
@@ -1507,7 +1507,7 @@
 				<key>bluetoothInternalControllerInfo</key>
 				<data>AAAAAAAAAAAAAAAAAAA=</data>
 				<key>boot-args</key>
-				<string>darkwake=3 keepsyms=1 swd_panic=1 -hbfx-disable-patch-pci wlan.pcie.detectsabotage=0</string>
+				<string>darkwake=3 swd_panic=1 agdpmod=pikera shda-lang=en itlwm_he=1 -ibtupatchoff -btleadv -btleadvnodupfilter itlawdlsched=1 -itlawdlmultipeer -itlawdlamsdurx -itlawdlamsdutx</string>
 				<key>csr-active-config</key>
 				<data>AQAAAA==</data>
 				<key>prev-lang:kbd</key>
