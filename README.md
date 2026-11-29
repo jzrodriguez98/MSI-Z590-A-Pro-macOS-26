@@ -73,8 +73,8 @@ Reg add HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation /v RealTimeIsU
 | RestrictedEvents.kext                 | Security improvements for macOS              | [RestrictedEvents](https://github.com/acidanthera/RestrictEvents) |
 | NVMeFix.kext                          | Fixes NVMe incompatibility issues in macOS    | [NVMeFix](https://github.com/acidanthera/NVMeFix)              |
 | HibernationFixup.kext                 | Enables hibernation support                   | [HibernationFixup](https://github.com/acidanthera/HibernationFixup) |
-| AppleBCMWLANCompanion.kext            | Broadcom Wireless peripheral support          | [AppleBCMWLAN](https://github.com/0xFireWolf/AppleBCMWLANCompanion) |
-| VoodooHDA.kext            | Kext for Intel macOS Audio codec support (required in macOS 26 if you want audio without relaxing too much SIP)          | [VoodooHDA](https://github.com/SongXiaoXi/AppleIGC) |
+| itlwm.kext                     | Lilu  plugin enabling WiFi functionality for Intel WiFi cards. To use itlwm in macOS Tahoe with AppleVTD enabled, I forked the upstream repository and implemented code changes leveraging laobamac's itlwm fork. From my fork I can also build Airportitlwm for Tahoe or Sequoia as I'm integrating laobamac's fork code he developed for this kext to be able to have a single repo where both kexts can be built for use in Tahoe and Sequoia with VTD enabled. If you use the AirportItlwm and IntelFBPatcher Kexts from my fork you can have Airdrop support. For a SwiftUI experience in Heliport, you can use perez987 fork of Heliport as WiFi client or upstream Heliport      | [itlwm](https://github.com/jzrodriguez98/itlwm) [Heliport](https://github.com/perez987/HeliPort)|
+| SimpleHDA.kext            | Kext for Intel macOS Audio codec support restoring AppleHDA from macOS Sequoia, used alongside AppleALC, not root patching required           | [SimpleHDA](https://github.com/laobamac/SimpleHDA) |
 
 ---
 
@@ -83,11 +83,12 @@ Reg add HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation /v RealTimeIsU
 | **Kext**                              | **Description**                                | **Link**                                                       |
 |---------------------------------------|------------------------------------------------|----------------------------------------------------------------|
 | AdvancedMap.kext                     | Lilu plugin providing modern maps on non-Apple Silicon hardware      | [AdvancedMap](https://github.com/notjosh/AdvancedMap) |       
-| itlwm.kext                     | Lilu  plugin enabling WiFi functionality for Intel WiFi cards. To use itlwm in combination with AppleIGC I disable AppleVTD which can be done in UEFI BIOS or in the config.plist kernel quirks section (refer to Dortania Comet Lake Deaktop guide for more details). Using perez987 fork of Heliport as WiFi client      | [itlwm](https://github.com/OpenIntelWireless/itlwm) [Heliport](https://github.com/perez987/HeliPort)|       
-| IntelBluetoothFirmware.kext                     | Lilu  plugin enabling Bluetooth functionality for Intel WiFi cards. Using Vinhts fork as it supports LE devices much better      | [IntelBluetoothFirmware](https://github.com/Vinhts/IntelBluetoothFirmware) |
+| AppleBCMWLANCompanion.kext            | Broadcom Wireless peripheral support          | [AppleBCMWLAN](https://github.com/0xFireWolf/AppleBCMWLANCompanion)|       
+| IntelBluetoothFirmware.kext                     | Lilu  plugin enabling Bluetooth functionality for Intel WiFi cards. Using Ishbluesky fork as it supports LE devices much better      | [IntelBluetoothFirmware](https://github.com/lshbluesky/IntelBluetoothFirmware) |
 | HDAUniversal.kext                     | Modern AppleHDA-like audio kernel extension for macOS and Hackintosh systems, created to deliver clean, stable, and natural onboard audio with a behavior closer to Apple’s native audio stack.      | [HDAUniversal](https://www.insanelymac.com/forum/topic/362932-hdauniversal-applehda-like-audio-kext-for-macos-tahoe-and-hackintosh-systems/) |
 | AppleIGC.kext                     | Lilu plugin kerner extension enabling Ethernet functionality for Intel I-225V / I-226V chips.      | [AppleIGC](https://www.insanelymac.com/forum/topic/362932-hdauniversal-applehda-like-audio-kext-for-macos-tahoe-and-hackintosh-systems/) |
-
+| IntelBTUnified.kext                     | Lilu plugin kerner extension that replaces  IntelBluetoothFirmware + BlueToolFixup + IntelBTPatcher, adding the boot arg -ibtupatchoff to combine IntelBTUnified kext with the IntelBTPatcher from my itlwm fork.      | [IntelBTUnified](https://github.com/laguillo/IntelBTUnified) |
+| VoodooHDA.kext            | Kext for Alternate Intel macOS Audio codec support (can be loaded either from Library/Extensions or injected through the bootloader of your preference)          | [VoodooHDA](https://github.com/CloverHackyColor/VoodooHDA) |
 
 ---
 
@@ -139,6 +140,47 @@ sudo kextload /Library/Extensions/VoodooHDA.kext
 
 After VoodooHDA.kext loads you can change the csr-active-config to '01000000' in NVRAM section of your config.plist file
 
+**NEW in VoodooHDA — Bootloader injection without any workaround**
+
+Apple's complete IOAudioFamily source code (v740.1) is now compiled directly INTO VoodooHDA.kext (see the IOAudioFamily/ folder — APSL 1.1 license notice included).
+
+The original VoodooHDA depended on the external IOAudioFamily.kext — which is NOT in the boot kernel collection since macOS Big Sur (11). That is why bootloader injection failed since 2020 with:
+
+OC, Clover: Prelinked injection VoodooHDA.kext () - Invalid Parameter
+With the family embedded, VoodooHDA's only dependencies are kernel KPIs + IOPCIFamily (which always exist at boot) — exactly like AppleALC.
+
+Result: ONE kext, injected directly from the bootloader, on macOS 11 to 26.
+
+What changed vs the original
+
+Added: IOAudioFamily/ — Apple's IOAudioFamily 740.1 sources compiled into the target
+Changed: OSBundleLibraries reduced to IOPCIFamily + kernel KPIs (IOAudioFamily and IOGraphicsFamily dependencies removed)
+Changed: VoodooHDA personality IOProbeScore = 99000 (deterministic HDEF claim)
+Fixed: 10+ family source files — compat macros restored (IOMallocType / IOFreeType / require — removed from modern SDK headers)
+Removed: IOGraphicsFamily dependency (framebuffer notifier call neutralized — HDMI pipe auto-activation feature is not in V-3.7.0x )
+V-3.7.0x — Installation (OpenCore / Clover)
+
+Exclude other Audio kexts (AppleALC, etc.)
+
+Copy VoodooHDA.kext to EFI/OC/Kexts/ (or EFI/CLOVER/kexts/Other/)
+
+OpenCore: config.plist -> Kernel -> Add -> one entry:
+
+BundlePath:     VoodooHDA.kext
+PlistPath:      Contents/Info.plist
+ExecutablePath: Contents/MacOS/VoodooHDA
+Enabled:        YES
+No other steps. No SIP changes — works with SIP fully enabled (verified: macOS Tahoe 26.7.1, OpenCore 1.0.7, csr-active-config = 00000000).
+
+Reboot.
+
+**V-3.7.0x — Known limits**
+
+Audio output still depends on codec support — the same per-machine lottery as every VoodooHDA version (some codecs work, some don't)
+HDMI pipe auto-activation (IOGraphicsFamily feature) is not present in 3.7.0x
+The prefPane settings apply as usual (e.g. VoodooHDAEnableVolumeChangeFix)
+
+
 #### HDAUniversal kext installation (as explained in insanelymac community thread)
 
 1- Remove VoodooHDA, AppleAlc or other and inject bootarg alcid=xx or Device Properties. Check Instructions HERE
@@ -177,6 +219,20 @@ Only one copy of HDAUniversal should be present on the system. Multiple copies c
 This approach keeps HDAUniversal closer to the way a real macOS audio driver is expected to live in the system and helps provide the most stable AppleHDA-like experience.
 
 After HDAUniversal.kext loads you can change the csr-active-config to '01000000' in NVRAM section of your config.plist file
+
+**Update: HDAUniversal BootLoader Injection**
+following the instructions in the post below, HDAUniversal can be injected from OpenCore EFI, allowing you to have SIP fully enabled:
+
+https://www.insanelymac.com/forum/topic/362932-hdauniversal-applehda-like-audio-kext-for-macos-tahoe-and-hackintosh-systems/page/12/#findComment-2854796
+
+#### SimpleHDA Installation
+
+Download the RELEASE package from Releases, extract it and copy SimpleHDA.kext to EFI/OC/Kexts.
+Add it to Kernel → Add in this order: Lilu → AppleALC → SimpleHDA. The package includes an example entry in OpenCore-Kernel-Add.plist.
+Ensure Kernel → Quirks → DisableLinkeditJettison is true and retain the working AppleALC, layout and ACPI configuration for your machine.
+Optionally install SimpleHDA-HAL-1.0.3.pkg.
+Reboot.
+Remove other AppleHDA restoration solutions or root patches before installation to avoid loading the stack twice.
 
 #### ACPI Customizations
 
