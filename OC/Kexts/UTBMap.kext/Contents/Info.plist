@@ -46,24 +46,24 @@
 					<key>HS01</key>
 					<dict>
 						<key>UsbConnector</key>
-						<integer>255</integer>
+						<integer>9</integer>
 						<key>port</key>
 						<data>AQAAAA==</data>
 						<key>usb-port-number</key>
 						<data>AQAAAA==</data>
 						<key>usb-port-type</key>
-						<integer>255</integer>
+						<integer>9</integer>
 					</dict>
 					<key>HS02</key>
 					<dict>
 						<key>UsbConnector</key>
-						<integer>255</integer>
+						<integer>9</integer>
 						<key>port</key>
 						<data>AgAAAA==</data>
 						<key>usb-port-number</key>
 						<data>AgAAAA==</data>
 						<key>usb-port-type</key>
-						<integer>255</integer>
+						<integer>9</integer>
 					</dict>
 					<key>SS01</key>
 					<dict>
@@ -136,35 +136,35 @@
 					<key>HS03</key>
 					<dict>
 						<key>UsbConnector</key>
-						<integer>255</integer>
+						<integer>0</integer>
 						<key>port</key>
 						<data>AwAAAA==</data>
 						<key>usb-port-number</key>
 						<data>AwAAAA==</data>
 						<key>usb-port-type</key>
-						<integer>255</integer>
+						<integer>0</integer>
 					</dict>
 					<key>HS04</key>
 					<dict>
 						<key>UsbConnector</key>
-						<integer>255</integer>
+						<integer>0</integer>
 						<key>port</key>
 						<data>BAAAAA==</data>
 						<key>usb-port-number</key>
 						<data>BAAAAA==</data>
 						<key>usb-port-type</key>
-						<integer>255</integer>
+						<integer>0</integer>
 					</dict>
 					<key>HS05</key>
 					<dict>
 						<key>UsbConnector</key>
-						<integer>3</integer>
+						<integer>0</integer>
 						<key>port</key>
 						<data>BQAAAA==</data>
 						<key>usb-port-number</key>
 						<data>BQAAAA==</data>
 						<key>usb-port-type</key>
-						<integer>3</integer>
+						<integer>0</integer>
 					</dict>
 					<key>HS09</key>
 					<dict>
@@ -180,13 +180,13 @@
 					<key>HS10</key>
 					<dict>
 						<key>UsbConnector</key>
-						<integer>3</integer>
+						<integer>0</integer>
 						<key>port</key>
 						<data>CgAAAA==</data>
 						<key>usb-port-number</key>
 						<data>CgAAAA==</data>
 						<key>usb-port-type</key>
-						<integer>3</integer>
+						<integer>0</integer>
 					</dict>
 					<key>HS11</key>
 					<dict>
@@ -268,13 +268,13 @@
 					<key>SS05</key>
 					<dict>
 						<key>UsbConnector</key>
-						<integer>9</integer>
+						<integer>3</integer>
 						<key>port</key>
 						<data>FQAAAA==</data>
 						<key>usb-port-number</key>
 						<data>FQAAAA==</data>
 						<key>usb-port-type</key>
-						<integer>9</integer>
+						<integer>3</integer>
 					</dict>
 				</dict>
 			</dict>
